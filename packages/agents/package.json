@@ -1,0 +1,19 @@
+{
+  "name": "@bettr-ai/agents",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI prompt templates and agent configurations for bettr-ai",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@bettr-ai/config": "workspace:*",
+    "@types/node": "^20.11.24",
+    "typescript": "^5.3.3"
+  }
+}
