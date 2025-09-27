@@ -13,9 +13,14 @@ export default function Home() {
             <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
               AI-powered application with modern design system
             </p>
-            <Button variant="primary" size="lg">
-              Get Started
-            </Button>
+            <div className="flex gap-4 justify-center">
+              <Button variant="primary" size="lg">
+                <a href="/demo">Try Demo</a>
+              </Button>
+              <Button variant="secondary" size="lg">
+                <a href="/login">Sign In</a>
+              </Button>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
