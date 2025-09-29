@@ -7,6 +7,20 @@
 
 ## Recent Decisions
 
+### 2025-01-26 - GitHub Repository Launch
+**Decision**: Successfully pushed repository to GitHub and set up complete CI/CD pipeline
+**Rationale**:
+- Enables visual regression testing with Chromatic
+- Establishes branch protection and review process
+- Provides foundation for team collaboration and deployment
+
+**Key Components**:
+- Repository: https://github.com/MalharSoni/bettr-ai
+- Bootstrap branch ready for PR: feat/bootstrap → main
+- Complete auth system with Magic Link + rate limiting
+- AI Shopping Assistant demo showcasing capabilities
+- Full DevOps pipeline with pre-commit hooks and security auditing
+
 ### 2025-01-26 - Repository Discipline Setup
 **Decision**: Added GitHub PR template and CHANGELOG.md for project tracking
 **Rationale**:
