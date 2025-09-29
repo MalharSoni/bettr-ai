@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: bettr-ai-postgres
+    environment:
+      POSTGRES_DB: bettr_ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: bettr-ai-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Supabase Local Development (optional)
+  supabase:
+    image: supabase/postgres:15.1.0.147
+    container_name: bettr-ai-supabase
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: supabase_admin
+      POSTGRES_PASSWORD: your-super-secret-and-long-postgres-password
+      JWT_SECRET: your-super-secret-jwt-token-with-at-least-32-characters-long
+      ANON_KEY: your-anon-key
+      SERVICE_ROLE_KEY: your-service-role-key
+    ports:
+      - '54322:5432'
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    profiles: ['supabase']
+
+  # Adminer for database management
+  adminer:
+    image: adminer:4.8.1
+    container_name: bettr-ai-adminer
+    ports:
+      - '8080:8080'
+    profiles: ['tools']
+
+volumes:
+  postgres_data:
+  redis_data:
+  supabase_data:
+
+networks:
+  default:
+    name: bettr-ai-network
